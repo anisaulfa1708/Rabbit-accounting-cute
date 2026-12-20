@@ -4,68 +4,60 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Accounting Cutie - Dreamy World Adventure</title>
-<link rel="manifest" href="data:application/json,{%22name%22:%22Accounting%20Cutie%22,%22short_name%22:%22Cutie%22,%22display%22:%22standalone%22,%22background_color%22:%22%23FFF8FB%22,%22theme_color%22:%22%23E0559B%22}">
-<meta name="theme-color" content="#E0559B">
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;font-family:'Poppins',sans-serif}
-:root{--pink:#E0559B;--baby:#FFD6EA;--lav:#E4DAFF;--blue:#CFEBFF;--milk:#FFF8FB;--gold:#F5C86B;--dark:#3D2A5A}
-body{background:var(--milk);color:var(--dark);overflow:hidden}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Poppins',sans-serif}
+body{background:#FFF8FB;color:#3D2A5A;overflow:hidden}
 .screen{display:none;height:100dvh;max-width:520px;margin:auto;position:relative;flex-direction:column}
 .screen.active{display:flex}
 button{cursor:pointer;border:none}
-.hud{display:flex;justify-content:space-between;align-items:center;padding:10px 10px;gap:5px;flex-wrap:wrap}
-.pill{background:var(--pink);color:#fff;padding:7px 11px;border-radius:999px;font-weight:800;font-size:12px;white-space:nowrap}
-.pill.dark{background:var(--dark)}.pill.gold{background:var(--gold);color:var(--dark)}.pill.white{background:#fff;color:var(--dark);border:2px solid var(--lav)}
-#start{background:linear-gradient(180deg,#FFD6EA 0%,#FFF8FB 55%,#E4DAFF 100%);align-items:center;justify-content:center;text-align:center;padding:20px;overflow-y:auto}
-.bunny-big{font-size:110px;animation:float 2s infinite alternate;filter:drop-shadow(0 10px 10px rgba(224,85,155,.3))}
-@keyframes float{from{transform:translateY(0)}to{transform:translateY(-12px)}}
-h1.title{font-family:'Lilita One',cursive;font-size:52px;line-height:.85} h1.title span{color:var(--pink);font-size:62px}
-h2.sub{font-family:'Lilita One',cursive;color:var(--pink);font-size:24px;margin:8px 0}
-.btn-big{background:var(--pink);color:#fff;padding:16px;border-radius:999px;font-weight:800;font-size:18px;width:100%;box-shadow:0 6px 0 #B83A7A}
-.btn-big:active{transform:translateY(3px);box-shadow:0 3px 0 #B83A7A}
-.btn-light{background:#fff;color:var(--dark);padding:12px;border-radius:999px;font-weight:700;width:100%;box-shadow:0 4px 0 #E6EEF7;margin-top:10px}
-.chars{display:flex;gap:8px;justify-content:center;margin:14px 0;flex-wrap:wrap}
-.char{background:#fff;border-radius:16px;padding:8px 6px;font-size:12px;width:76px;box-shadow:0 4px 12px rgba(0,0,0,.06)} .char b{display:block;font-size:11px}
-#townScreen{background:linear-gradient(180deg,#CFEBFF,#FFD6EA)}
-#gameCanvas{width:100%;flex:1;background:linear-gradient(180deg,#CFEBFF 0%,#FFD6EA 60%,#FFEAF4 100%);display:block;border-top:4px solid #fff;border-bottom:4px solid #fff}
+.hud{display:flex;justify-content:space-between;align-items:center;padding:10px;gap:5px;flex-wrap:wrap}
+.pill{background:#E0559B;color:#fff;padding:7px 11px;border-radius:999px;font-weight:800;font-size:12px}
+.pill.dark{background:#3D2A5A}.pill.gold{background:#F5C86B;color:#3D2A5A}.pill.white{background:#fff;color:#3D2A5A;border:2px solid #E4DAFF}
+.btn-big{background:linear-gradient(135deg,#E0559B,#FF8FBF);color:#fff;padding:16px;border-radius:999px;font-weight:800;font-size:18px;width:100%;box-shadow:0 6px 0 #B83A7A}
+.btn-light{background:#fff;color:#3D2A5A;padding:12px;border-radius:999px;font-weight:700;width:100%;box-shadow:0 4px 0 #E6EEF7;margin-top:10px}
+#start{background:linear-gradient(180deg,#FFD6EA,#FFF8FB 55%,#E4DAFF);align-items:center;justify-content:center;text-align:center;padding:20px;overflow-y:auto}
+.bunny-main{width:180px;border-radius:24px;box-shadow:0 12px 24px rgba(224,85,155,.3);animation:lompat 1.2s ease-in-out infinite alternate}
+@keyframes lompat{from{transform:translateY(0)}to{transform:translateY(-12px)}}
+.moving-friends{width:100%;margin:12px 0}
+.moving-friends img{width:100%;border-radius:18px;animation:jalan 2.5s ease-in-out infinite alternate}
+@keyframes jalan{from{transform:translateY(0) rotate(-1deg)}to{transform:translateY(-10px) rotate(1deg)}}
+#townScreen{background:#CFEBFF}
+#gameCanvas{width:100%;flex:1;display:block;border-top:4px solid #fff;border-bottom:4px solid #fff;background-image:url('bg.jpg');background-size:cover;background-position:center}
 .controls{display:flex;justify-content:space-between;align-items:flex-end;padding:10px 12px 14px;gap:10px;background:#fff}
 .joy{width:110px;height:110px;background:#E4DAFF;border-radius:50%;position:relative;flex-shrink:0}
-.joy-knob{width:48px;height:48px;background:var(--pink);border-radius:50%;position:absolute;left:31px;top:31px;box-shadow:0 4px 0 #B83A7A;color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px}
+.joy-knob{width:48px;height:48px;background:#E0559B;border-radius:50%;position:absolute;left:31px;top:31px;display:flex;align-items:center;justify-content:center;font-size:20px;box-shadow:0 4px 0 #B83A7A}
 .btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.cbtn{background:var(--pink);color:#fff;padding:12px 10px;border-radius:16px;font-weight:800;font-size:12px;box-shadow:0 4px 0 #B83A7A}
-.cbtn.blue{background:#6BB8F5;box-shadow:0 4px 0 #3A8BD6}.cbtn.gold{background:var(--gold);color:var(--dark);box-shadow:0 4px 0 #D9A83A}.cbtn:active{transform:translateY(2px)}
+.cbtn{background:#E0559B;color:#fff;padding:12px 10px;border-radius:16px;font-weight:800;font-size:12px;box-shadow:0 4px 0 #B83A7A}
+.cbtn.blue{background:#6BB8F5;box-shadow:0 4px 0 #3A8BD6}.cbtn.gold{background:#F5C86B;color:#3D2A5A;box-shadow:0 4px 0 #D9A83A}
 .dialog{position:absolute;left:12px;right:12px;bottom:155px;background:#fff;border-radius:18px;padding:14px;box-shadow:0 10px 30px rgba(0,0,0,.15);display:none;z-index:10}.dialog.show{display:block}
-#quizScreen{background:var(--milk);overflow-y:auto;padding-bottom:20px}
+#quizScreen{background:#FFF8FB;overflow-y:auto;padding-bottom:20px}
 .quiz-card{background:#fff;margin:12px;border-radius:22px;padding:18px;box-shadow:0 8px 24px rgba(224,85,155,.12)}
-.opt{background:var(--milk);border:2px solid var(--lav);padding:14px;border-radius:16px;margin:10px 12px;cursor:pointer;font-weight:700}
-.opt:hover{border-color:var(--pink);background:var(--baby)}.opt.correct{border-color:#2ECC71;background:#D5F5E3}.opt.wrong{border-color:#FF5252;background:#FDEDEC}
-.progress{height:10px;background:var(--lav);border-radius:99px;overflow:hidden;margin:0 12px}.progress div{height:100%;background:var(--pink);transition:.4s}
+.opt{background:#FFF8FB;border:2px solid #E4DAFF;padding:14px;border-radius:16px;margin:10px 12px;cursor:pointer;font-weight:700}
+.opt.correct{border-color:#2ECC71;background:#D5F5E3}.opt.wrong{border-color:#FF5252;background:#FDEDEC}
+.progress{height:10px;background:#E4DAFF;border-radius:99px;overflow:hidden;margin:0 12px}.progress div{height:100%;background:#E0559B;transition:.4s}
 #winScreen{background:linear-gradient(180deg,#FFF8FB,#FFD6EA);overflow-y:auto;align-items:center;padding:20px;text-align:center}
 .stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;margin:16px 0}.stat{background:#fff;border-radius:18px;padding:14px}.stat h3{font-family:'Lilita One',cursive;font-size:28px}
-table{width:100%;background:#fff;border-radius:16px;overflow:hidden;border-collapse:collapse;font-size:13px}th,td{padding:10px;text-align:left;border-bottom:1px solid #F0E6F0}th{background:var(--dark);color:#fff}
+table{width:100%;background:#fff;border-radius:16px;overflow:hidden;border-collapse:collapse;font-size:13px}th,td{padding:10px;text-align:left;border-bottom:1px solid #F0E6F0}th{background:#3D2A5A;color:#fff}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:99;padding:16px}.modal.show{display:flex}.modal-box{background:#fff;border-radius:22px;padding:20px;width:100%;max-width:400px}
-input{width:100%;padding:12px;border-radius:12px;border:2px solid var(--lav);margin:10px 0;font-weight:700}
+input{width:100%;padding:12px;border-radius:12px;border:2px solid #E4DAFF;margin:10px 0;font-weight:700}
 .small{font-size:12px;opacity:.7;text-align:center}
-.sound-toggle{position:absolute;top:8px;right:8px;z-index:20;background:#fff;border-radius:999px;padding:8px 12px;font-weight:800;font-size:12px;box-shadow:0 3px 0 #E6EEF7}
-.level-badge{background:#fff;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:800;color:var(--pink);margin-top:6px}
 </style>
 </head>
 <body>
 
 <div id="start" class="screen active">
-  <button class="sound-toggle" onclick="toggleSound(event)">🔊 Suara: ON</button>
-  <div style="background:#fff;padding:6px 14px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:2px;color:var(--pink)">✦ GAME EDUKASI AKUNTANSI ✦</div>
-  <div class="bunny-big">🐰</div>
-  <h1 class="title">ACCOUNTING<br><span>CUTIE</span></h1>
-  <h2 class="sub">Dreamy World Adventure</h2>
-  <p style="font-size:14px;line-height:1.5">Petualangan menyusuri <b>Dreamy Accounting Town</b> sambil belajar akuntansi. Lompatin rintangan, kalahkan awan jahat, kumpulin koin!</p>
-  <div class="level-badge">🌟 LEVEL 1: TOWN • LEVEL 2: RINTANGAN • LEVEL 3: FINAL</div>
-  <div class="chars"><div class="char">🧮<b>Kiki</b>Kalkulator</div><div class="char">🪙<b>Coco</b>Koin</div><div class="char">📖<b>Bubu</b>Buku</div><div class="char">💰<b>Momo</b>Money Bag</div><div class="char">🍓<b>Strawi</b>Petualang</div></div>
-  <button class="btn-big" onclick="startGame()">▶ Tekan PLAY</button>
+  <div style="background:#fff;padding:6px 14px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:2px;color:#E0559B">✦ GAME EDUKASI AKUNTANSI ✦</div>
+  <img class="bunny-main" src="bunny.png" onerror="this.style.display='none'">
+  <div style="font-size:60px;margin-top:-10px">🐰</div>
+  <h1 style="font-family:'Lilita One',cursive;font-size:48px;line-height:.85">ACCOUNTING<br><span style="color:#E0559B;font-size:58px">CUTIE</span></h1>
+  <h2 style="font-family:'Lilita One',cursive;color:#E0559B;font-size:22px;margin:6px 0">Dreamy World Adventure</h2>
+  <p style="font-size:13px">Petualangan di Dreamy Accounting Town sambil belajar akuntansi!</p>
+  <div class="moving-friends"><img src="teman.png" onerror="this.style.display='none'"></div>
+  <p style="font-size:12px;font-weight:700">Kiki • Coco • Bubu • Momo • Strawi</p>
+  <button class="btn-big" onclick="startGame()" style="margin-top:12px">▶ Tekan PLAY</button>
   <button class="btn-light" onclick="showScreen('leaderboardScreen')">🏆 Leaderboard</button>
-  <button class="btn-light" onclick="showHow()">❓ Cara Main</button>
-  <p class="small" style="margin-top:10px">WASD / Joystick gerak • Space / JUMP lompat • E / INTERACT masuk gedung<br>Musik & suara bisa di-mute di pojok kanan atas</p>
+  <p class="small" style="margin-top:10px">Joystick gerak • JUMP lompat • E / INTERACT masuk gedung • WASD di keyboard</p>
 </div>
 
 <div id="townScreen" class="screen">
@@ -73,12 +65,12 @@ input{width:100%;padding:12px;border-radius:12px;border:2px solid var(--lav);mar
     <span class="pill">❤️ <span id="hudLives">3</span></span>
     <span class="pill dark">⏰ <span id="hudTime">04:12</span></span>
     <span class="pill gold">🪙 <span id="hudCoins">0</span></span>
-    <span class="pill white">⭐ <span id="hudScore">0</span> • LV <span id="hudLevel">1</span></span>
+    <span class="pill white">⭐ <span id="hudScore">0</span></span>
     <button class="pill white" onclick="toggleSound(event)">🔊</button>
   </div>
   <canvas id="gameCanvas" width="520" height="360"></canvas>
   <div class="progress" style="margin:8px 12px"><div id="townProg" style="width:0%"></div></div>
-  <p style="text-align:center;font-size:12px;font-weight:700" id="townStatus">Dekati gedung & tekan INTERACT • Hindari duri & awan jahat!</p>
+  <p style="text-align:center;font-size:12px;font-weight:700" id="townStatus">Dekati gedung & tekan INTERACT</p>
   <div class="controls">
     <div class="joy" id="joy"><div class="joy-knob" id="knob">🕹️</div></div>
     <div class="btns">
@@ -94,15 +86,14 @@ input{width:100%;padding:12px;border-radius:12px;border:2px solid var(--lav);mar
 <div id="quizScreen" class="screen">
   <div class="hud"><span class="pill" id="quizBuilding">☕ CAFE</span><span class="pill dark" id="quizNum">Soal 1/2</span><button class="pill white" onclick="showScreen('townScreen')">✖ Tutup</button></div>
   <div class="progress"><div id="quizProg" style="width:50%"></div></div>
-  <div class="quiz-card"><div style="font-size:32px" id="quizEmoji">☕</div><h3 id="quizQ" style="font-family:'Lilita One',cursive;font-size:20px;line-height:1.3;margin:8px 0">Pertanyaan...</h3><p id="quizHint" style="font-size:13px;background:#FFF8FB;padding:10px;border-radius:12px">💡 Petunjuk muncul setelah jawab</p></div>
+  <div class="quiz-card"><div style="font-size:32px" id="quizEmoji">☕</div><h3 id="quizQ" style="font-family:'Lilita One',cursive;font-size:20px;margin:8px 0">Pertanyaan...</h3><p id="quizHint" style="font-size:13px;background:#FFF8FB;padding:10px;border-radius:12px">Pilih jawabanmu!</p></div>
   <div id="quizOpts"></div>
-  <p class="small">Benar +400 poin +5 koin • Salah -1 nyawa -50 poin</p>
 </div>
 
 <div id="winScreen" class="screen">
-  <div style="color:var(--pink);font-weight:800;letter-spacing:2px;font-size:12px">HASIL AKHIR</div>
+  <div style="color:#E0559B;font-weight:800;letter-spacing:2px;font-size:12px">HASIL AKHIR</div>
   <div style="font-size:70px">🐰🏆</div>
-  <h1 style="font-family:'Lilita One',cursive;font-size:54px;color:var(--pink)">YOU WIN!</h1>
+  <h1 style="font-family:'Lilita One',cursive;font-size:54px;color:#E0559B">YOU WIN!</h1>
   <p>Kamu menyelesaikan semua tantangan!</p>
   <div class="stat-grid">
     <div class="stat"><h3 id="winScore">0</h3><p>Total Skor</p></div>
@@ -112,7 +103,7 @@ input{width:100%;padding:12px;border-radius:12px;border:2px solid var(--lav);mar
     <div class="stat"><h3 id="winTime">00:00</h3><p>Waktu Selesai</p></div>
     <div class="stat"><h3>Gold</h3><p>Badge</p></div>
   </div>
-  <input id="playerName" placeholder="Nama kamu untuk Leaderboard..." value="Annisa">
+  <input id="playerName" placeholder="Nama kamu..." value="Annisa">
   <button class="btn-big" onclick="saveScore()">💾 Simpan ke Leaderboard</button>
   <button class="btn-light" onclick="showScreen('leaderboardScreen')">🏆 Leaderboard</button>
   <button class="btn-light" onclick="location.reload()">🔁 Main Lagi</button>
@@ -120,7 +111,6 @@ input{width:100%;padding:12px;border-radius:12px;border:2px solid var(--lav);mar
 
 <div id="leaderboardScreen" class="screen" style="padding:16px;overflow-y:auto">
   <h1 style="font-family:'Lilita One',cursive;font-size:32px">🏆 Leaderboard</h1>
-  <p style="font-size:13px;margin:6px 0 12px">Top pemain Dreamy Accounting Town</p>
   <table><thead><tr><th>#</th><th>Nama</th><th>Skor</th><th>Koin</th><th>Benar</th></tr></thead><tbody id="lbBody"></tbody></table>
   <button class="btn-big" style="margin-top:16px" onclick="showScreen('start')">⬅ Kembali</button>
 </div>
@@ -133,39 +123,23 @@ input{width:100%;padding:12px;border-radius:12px;border:2px solid var(--lav);mar
   <button class="btn-light" onclick="document.getElementById('selectModal').classList.remove('show')">Tutup</button>
 </div></div>
 
-<div class="modal" id="howModal"><div class="modal-box">
-  <h3 style="font-family:'Lilita One',cursive">❓ Cara Main Lengkap</h3>
-  <p style="font-size:14px;line-height:1.6;margin:10px 0">
-  <b>1. Gerak:</b> Joystick / WASD / panah<br>
-  <b>2. Lompat:</b> JUMP / Space — lompatin duri & awan jahat<br>
-  <b>3. Masuk Gedung:</b> Dekati gedung, tekan INTERACT / E<br>
-  <b>4. Koin:</b> Ambil koin melayang +20 poin<br>
-  <b>5. Musuh:</b> Kena duri / awan jahat = -1 nyawa. Injak dari atas = +50 poin, musuh hilang!<br>
-  <b>6. Menang:</b> Selesaikan 3 gedung sebelum timer 04:12 habis & nyawa habis.<br>
-  <b>7. Suara:</b> Klik 🔊 untuk mute / unmute. Musik dreamy nyala otomatis pas PLAY.
-  </p>
-  <button class="btn-big" style="padding:12px" onclick="document.getElementById('howModal').classList.remove('show')">Siap Main! 💗</button>
-</div></div>
-
 <script>
-// ===== AUDIO ENGINE - DREAMY =====
+let bunnyImg = new Image(); bunnyImg.src='bunny.png'; let bunnyLoaded=false; bunnyImg.onload=()=>{bunnyLoaded=true};
 let audioCtx=null, soundOn=true, musicTimer=null, musicNote=0;
 function initAudio(){ if(!audioCtx) audioCtx=new (window.AudioContext||window.webkitAudioContext)(); if(audioCtx.state==='suspended') audioCtx.resume(); }
-function beep(freq,dur,type='sine',vol=0.15,when=0){ if(!soundOn||!audioCtx) return; let o=audioCtx.createOscillator(), g=audioCtx.createGain(); o.type=type; o.frequency.value=freq; g.gain.value=vol; o.connect(g); g.connect(audioCtx.destination); let t=audioCtx.currentTime+when; o.start(t); o.stop(t+dur); }
-function playCoin(){ beep(880,0.08,'sine',0.2); beep(1320,0.12,'sine',0.2,0.08); }
-function playJump(){ beep(400,0.12,'sine',0.15); beep(600,0.12,'sine',0.12,0.05); }
-function playCorrect(){ [523,659,784,1046].forEach((f,i)=>beep(f,0.15,'triangle',0.18,i*0.09)); }
-function playWrong(){ beep(200,0.25,'sawtooth',0.12); beep(150,0.3,'sawtooth',0.12,0.1); }
-function playHit(){ beep(180,0.2,'square',0.15); }
-function playWin(){ [523,659,784,1046,1318].forEach((f,i)=>beep(f,0.3,'triangle',0.2,i*0.15)); }
-function startMusic(){ if(musicTimer) return; let melody=[523,587,659,784,659,587,523,659,784,880,784,659,587,523]; musicTimer=setInterval(()=>{ if(!soundOn||paused) return; let f=melody[musicNote%melody.length]; beep(f,0.35,'sine',0.06); musicNote++; },420); }
-function toggleSound(e){ if(e) e.stopPropagation(); soundOn=!soundOn; document.querySelectorAll('.sound-toggle').forEach(b=>b.innerText=soundOn?'🔊 Suara: ON':'🔇 Suara: OFF'); if(soundOn){initAudio(); playCoin();} }
-function showHow(){ document.getElementById('howModal').classList.add('show'); }
+function beep(f,d,t='sine',v=0.12,w=0){ if(!soundOn||!audioCtx) return; let o=audioCtx.createOscillator(), g=audioCtx.createGain(); o.type=t; o.frequency.value=f; g.gain.value=v; o.connect(g); g.connect(audioCtx.destination); let time=audioCtx.currentTime+w; o.start(time); o.stop(time+d); }
+function playCoin(){beep(880,0.08,'sine',0.18); beep(1320,0.12,'sine',0.18,0.08);}
+function playJump(){beep(400,0.12,'sine',0.12); beep(600,0.12,'sine',0.1,0.05);}
+function playCorrect(){[523,659,784,1046].forEach((f,i)=>beep(f,0.15,'triangle',0.16,i*0.09));}
+function playWrong(){beep(200,0.25,'sawtooth',0.1); beep(150,0.3,'sawtooth',0.1,0.1);}
+function playHit(){beep(180,0.2,'square',0.12);}
+function playWin(){[523,659,784,1046,1318].forEach((f,i)=>beep(f,0.3,'triangle',0.18,i*0.15));}
+function startMusic(){ if(musicTimer) return; let m=[523,587,659,784,659,587,523,659,784,880,784,659]; musicTimer=setInterval(()=>{ if(!soundOn||paused) return; beep(m[musicNote%m.length],0.35,'sine',0.05); musicNote++; },420); }
+function toggleSound(e){ if(e) e.stopPropagation(); soundOn=!soundOn; if(soundOn){initAudio(); playCoin();} }
 
-// ===== STATE =====
 let lives=3, coins=0, score=0, correct=0, totalTime=252, elapsed=0, paused=false, level=1;
 let finished=[false,false,false], invincibleUntil=0;
-let curBuilding=0, curQ=0, player={x:40,y:280,w:34,h:42,vx:0,vy:0,onGround:false,facing:1};
+let curBuilding=0, curQ=0, player={x:40,y:280,w:36,h:52,vx:0,vy:0,onGround:false,facing:1};
 let keys={}, joyX=0;
 const BUILDINGS=[
 { name:"☕ BOOKKEEPING CAFE", emoji:"☕", color:"#FFD6EA", x:30, w:130, qs:[
@@ -177,13 +151,13 @@ const BUILDINGS=[
 {q:"Debit dan Kredit artinya?", opts:["Kiri dan Kanan","Untung dan Rugi","Masuk dan Keluar","Naik dan Turun"], ans:0, exp:"Debit = KIRI, Kredit = KANAN."}
 ]},
 { name:"🏦 PASTEL BANK", emoji:"🏦", color:"#CFEBFF", x:360, w:130, qs:[
-{q:"Neraca Saldo berfungsi untuk?", opts:["Memastikan total Debit = total Kredit","Menghitung pajak","Membuat logo","Menghitung koin"], ans:0, exp:"Kalau Debit ≠ Kredit, ada kesalahan catat!"},
+{q:"Neraca Saldo berfungsi untuk?", opts:["Memastikan total Debit = total Kredit","Menghitung pajak","Membuat logo","Menghitung koin"], ans:0, exp:"Kalau Debit tidak sama Kredit, ada kesalahan catat!"},
 {q:"Laporan Laba Rugi menunjukkan?", opts:["Pendapatan - Beban = Laba / Rugi","Aset perusahaan","Jumlah kas di bank","Utang perusahaan"], ans:0, exp:"Laba Rugi = Pendapatan - Beban."}
 ]}
 ];
 const CHARACTERS=[
-{name:"Kiki 🧮", text:"Hai! Aku Kiki. Lompatin duri & awan jahat! Kalau kena, nyawa berkurang. Injak awan dari atas untuk kalahin dia!"},
-{name:"Coco 🪙", text:"Kumpulin koin! Setiap koin +20 poin. Jawaban benar +400 poin +5 koin!"},
+{name:"Kiki 🧮", text:"Hai! Aku Kiki. Lompatin duri & awan jahat! Injak awan dari atas untuk kalahin dia!"},
+{name:"Coco 🪙", text:"Kumpulin koin! Setiap koin +20 poin. Jawaban benar +400 poin!"},
 {name:"Bubu 📖", text:"Jangan takut salah, belajar itu proses. Baca penjelasannya ya!"},
 {name:"Momo 💰", text:"Aku jaga dompetmu. Selesaikan 3 gedung sebelum timer habis!"},
 {name:"Strawi 🍓", text:"Level makin sulit! Awan jahat makin cepat di Level 2 & 3. Semangat!"}
@@ -200,58 +174,45 @@ function doJump(){initAudio();if(player.onGround){player.vy=-12.5;player.onGroun
 function doInteract(){for(let i=0;i<3;i++){let b=BUILDINGS[i];if(player.x+player.w>b.x && player.x<b.x+b.w){enterBuilding(i);return}}showDialog();}
 function startTimer(){setInterval(()=>{if(paused||document.getElementById('winScreen').classList.contains('active'))return;if(totalTime<=0){alert('Waktu habis! Coba lagi ya');location.reload();return}totalTime--;elapsed++;let m=String(Math.floor(totalTime/60)).padStart(2,'0'),s=String(totalTime%60).padStart(2,'0');document.getElementById('hudTime').innerText=m+':'+s;updateHUD()},1000)}
 function renderQuiz(){let b=BUILDINGS[curBuilding],q=b.qs[curQ];document.getElementById('quizBuilding').innerText=b.name;document.getElementById('quizEmoji').innerText=b.emoji;document.getElementById('quizNum').innerText=`Soal ${curQ+1}/${b.qs.length}`;document.getElementById('quizProg').style.width=((curQ+1)/b.qs.length*100)+'%';document.getElementById('quizQ').innerText=q.q;document.getElementById('quizHint').innerText="💡 Pilih jawabanmu!";document.getElementById('quizOpts').innerHTML=q.opts.map((o,i)=>`<div class="opt" onclick="answerQuiz(${i},this)">${String.fromCharCode(65+i)}. ${o}</div>`).join('');}
-function answerQuiz(i,el){let q=BUILDINGS[curBuilding].qs[curQ];document.querySelectorAll('.opt').forEach(o=>o.style.pointerEvents='none');if(i===q.ans){el.classList.add('correct');correct++;score+=400;coins+=5;playCorrect();document.getElementById('quizHint').innerText="✅ BENAR! +400 poin +5 koin\n"+q.exp;}else{el.classList.add('wrong');lives--;score=Math.max(0,score-50);playWrong();document.getElementById('quizHint').innerText="❌ Salah... -1 nyawa\nJawaban: "+q.opts[q.ans]+"\n"+q.exp;if(lives<=0){setTimeout(()=>{alert('Nyawa habis! 💔');location.reload()},800);return}}updateHUD();setTimeout(()=>{curQ++;if(curQ>=BUILDINGS[curBuilding].qs.length){finished[curBuilding]=true;coins+=10;score+=100;playCoin();updateHUD();alert('Gedung selesai! +10 koin bonus! 🎉');if(finished.every(Boolean)) finishGame();else showScreen('townScreen');}else renderQuiz()},1400);}
+function answerQuiz(i,el){let q=BUILDINGS[curBuilding].qs[curQ];document.querySelectorAll('.opt').forEach(o=>o.style.pointerEvents='none');if(i===q.ans){el.classList.add('correct');correct++;score+=400;coins+=5;playCorrect();document.getElementById('quizHint').innerText="✅ BENAR! +400 poin +5 koin\n"+q.exp;}else{el.classList.add('wrong');lives--;score=Math.max(0,score-50);playWrong();document.getElementById('quizHint').innerText="❌ Salah... -1 nyawa\nJawaban: "+q.opts[q.ans]+"\n"+q.exp;if(lives<=0){setTimeout(()=>{alert('Nyawa habis!');location.reload()},800);return}}updateHUD();setTimeout(()=>{curQ++;if(curQ>=BUILDINGS[curBuilding].qs.length){finished[curBuilding]=true;coins+=10;score+=100;playCoin();updateHUD();alert('Gedung selesai! +10 koin bonus!');if(finished.every(Boolean)) finishGame();else showScreen('townScreen');}else renderQuiz()},1400);}
 function finishGame(){playWin();let m=String(Math.floor(elapsed/60)).padStart(2,'0'),s=String(elapsed%60).padStart(2,'0');document.getElementById('winScore').innerText=score;document.getElementById('winCorrect').innerText=correct;document.getElementById('winCoins').innerText=coins;document.getElementById('winLives').innerText=lives;document.getElementById('winTime').innerText=m+':'+s;showScreen('winScreen');}
-function updateHUD(){document.getElementById('hudLives').innerText=lives;document.getElementById('hudCoins').innerText=coins;document.getElementById('hudScore').innerText=score;document.getElementById('hudLevel').innerText=level;document.getElementById('townProg').style.width=(finished.filter(Boolean).length/3*100)+'%';document.getElementById('townStatus').innerText=`LV ${level} • Koin: ${coins} • Gedung: ${finished.filter(Boolean).length}/3 • Hindari duri ⚠️ & awan jahat ☁️😈`;}
+function updateHUD(){document.getElementById('hudLives').innerText=lives;document.getElementById('hudCoins').innerText=coins;document.getElementById('hudScore').innerText=score;document.getElementById('townProg').style.width=(finished.filter(Boolean).length/3*100)+'%';document.getElementById('townStatus').innerText=`Koin: ${coins} • Gedung: ${finished.filter(Boolean).length}/3 • Hindari duri & awan jahat!`;}
 function getLB(){try{return JSON.parse(localStorage.getItem('cutie_lb')||'[]')}catch(e){return[]}}
-function saveScore(){let name=document.getElementById('playerName').value||'Player';let lb=getLB();lb.push({name,score,coins,correct});lb.sort((a,b)=>b.score-a.score);lb=lb.slice(0,10);localStorage.setItem('cutie_lb',JSON.stringify(lb));alert('Tersimpan! 🏆');renderLB();showScreen('leaderboardScreen')}
+function saveScore(){let name=document.getElementById('playerName').value||'Player';let lb=getLB();lb.push({name,score,coins,correct});lb.sort((a,b)=>b.score-a.score);lb=lb.slice(0,10);localStorage.setItem('cutie_lb',JSON.stringify(lb));alert('Tersimpan!');renderLB();showScreen('leaderboardScreen')}
 function renderLB(){let lb=getLB();if(lb.length===0) lb=[{name:"Strawi",score:2450,coins:38,correct:5},{name:"Kiki",score:2100,coins:32,correct:5}];document.getElementById('lbBody').innerHTML=lb.map((r,i)=>`<tr><td>${i+1} ${i===0?'🥇':i===1?'🥈':i===2?'🥉':''}</td><td>${r.name}</td><td><b>${r.score}</b></td><td>🪙 ${r.coins}</td><td>${r.correct}/6</td></tr>`).join('')}
-
-// ===== CANVAS: PLATFORMER + RINTANGAN + MUSUH =====
 const cv=document.getElementById('gameCanvas'), ctx=cv.getContext('2d');
 let coinList=[];for(let i=0;i<12;i++) coinList.push({x:20+i*42,y:120+Math.sin(i)*30,taken:false});
 let spikes=[{x:150,y:295,w:28,h:20},{x:330,y:295,w:28,h:20}];
-let enemies=[{x:120,y:275,w:36,h:30,dir:1,speed:1.2,alive:true},{x:400,y:275,w:36,h:30,dir:-1,speed:1.4,alive:true}];
+let enemies=[{x:120,y:275,w:36,h:30,dir:1,alive:true},{x:400,y:275,w:36,h:30,dir:-1,alive:true}];
 let groundY=315;
 function draw(){
   ctx.clearRect(0,0,cv.width,cv.height);
-  ctx.font='28px serif';ctx.fillText('☁️',60,60);ctx.fillText('☁️',300,50);ctx.fillText('🌸',450,80);
-  BUILDINGS.forEach((b,i)=>{ctx.fillStyle=b.color;ctx.fillRect(b.x,180,b.w,135);ctx.fillStyle='#fff';ctx.fillRect(b.x,180,b.w,18);ctx.fillStyle='#3D2A5A';ctx.font='bold 12px Poppins';ctx.fillText(b.name.split(' ')[1]||b.name,b.x+8,195);ctx.font='32px serif';ctx.fillText(b.emoji,b.x+b.w/2-16,245);ctx.font='11px Poppins';ctx.fillText(finished[i]?'✅ SELESAI':'➡️ INTERACT',b.x+18,285);ctx.fillStyle='#E0559B';ctx.fillRect(b.x+35,260,60,55);ctx.fillStyle='#fff';ctx.font='bold 11px Poppins';ctx.fillText('MASUK',b.x+48,290)});
-  ctx.fillStyle='#FFD8C2';ctx.fillRect(0,groundY,520,45);ctx.fillStyle='#2ECC71';ctx.fillRect(0,groundY,520,8);
-  // duri
-  spikes.forEach(s=>{ctx.font='22px serif';ctx.fillText('⚠️',s.x,s.y+18);ctx.fillStyle='#FF5252';ctx.font='bold 8px Poppins';ctx.fillText('DURI',s.x,s.y+28)});
-  // musuh awan jahat
-  enemies.forEach(e=>{if(e.alive){ctx.font='28px serif';ctx.fillText('☁️😈',e.x,e.y+26)}});
-  coinList.forEach(c=>{if(!c.taken){ctx.font='22px serif';ctx.fillText('🪙',c.x,c.y+Math.sin(Date.now()/300+c.x)*4)}});
-  // player - kedip kalau baru kena hit
+  BUILDINGS.forEach((b,i)=>{ctx.fillStyle="rgba(255,255,255,0.85)";ctx.fillRect(b.x,200,b.w,115);ctx.fillStyle=b.color;ctx.fillRect(b.x,200,b.w,18);ctx.fillStyle='#3D2A5A';ctx.font='bold 11px Poppins';ctx.fillText(b.name,b.x+6,213);ctx.font='30px serif';ctx.fillText(b.emoji,b.x+b.w/2-15,260);ctx.font='11px Poppins';ctx.fillText(finished[i]?'✅ SELESAI':'➡️ INTERACT',b.x+22,300);});
+  ctx.fillStyle='rgba(255,216,194,0.9)';ctx.fillRect(0,groundY,520,45);
+  spikes.forEach(s=>{ctx.font='20px serif';ctx.fillText('⚠️',s.x,s.y+18)});
+  enemies.forEach(e=>{if(e.alive){ctx.font='26px serif';ctx.fillText('☁️😈',e.x,e.y+26)}});
+  coinList.forEach(c=>{if(!c.taken){ctx.font='20px serif';ctx.fillText('🪙',c.x,c.y+Math.sin(Date.now()/300+c.x)*4)}});
   let blink = Date.now()<invincibleUntil && Math.floor(Date.now()/120)%2===0;
-  if(!blink){ctx.font='36px serif';ctx.fillText('🐰',player.x,player.y+38);ctx.fillStyle='#3D2A5A';ctx.font='bold 10px Poppins';ctx.fillText('YOU',player.x+4,player.y-6);}
+  if(!blink){
+    if(bunnyLoaded){
+      ctx.save();
+      if(player.facing===-1){ ctx.translate(player.x+36,0); ctx.scale(-1,1); ctx.drawImage(bunnyImg,0,player.y-4,36,52); }
+      else { ctx.drawImage(bunnyImg,player.x,player.y-4,36,52); }
+      ctx.restore();
+    } else { ctx.font='36px serif'; ctx.fillText('🐰',player.x,player.y+38); }
+  }
   requestAnimationFrame(draw);
 }
-function takeDamage(){
-  if(Date.now()<invincibleUntil) return;
-  lives--; playHit(); invincibleUntil=Date.now()+1200; updateHUD();
-  if(lives<=0){alert('Nyawa habis! Kena duri / awan jahat 💔');location.reload();return}
-  player.x=40; player.y=280; player.vy=0;
-}
+function takeDamage(){ if(Date.now()<invincibleUntil) return; lives--; playHit(); invincibleUntil=Date.now()+1200; updateHUD(); if(lives<=0){alert('Nyawa habis!');location.reload();return} player.x=40; player.y=280; player.vy=0; }
 function loop(){
   if(!paused){
     let move=0;if(keys['a']||keys['arrowleft'])move=-1;if(keys['d']||keys['arrowright'])move=1;move+=joyX;
     player.vx=move*3.4;player.x+=player.vx;if(player.vx>0)player.facing=1;if(player.vx<0)player.facing=-1;
     player.x=Math.max(0,Math.min(520-player.w,player.x));
     player.vy+=0.6;player.y+=player.vy;if(player.y>=groundY-player.h){player.y=groundY-player.h;player.vy=0;player.onGround=true}
-    // level naik dari skor
     level = score>=1200?3:score>=500?2:1;
-    // musuh gerak
     let spd = level===1?1.2:level===2?1.8:2.5;
-    enemies.forEach(e=>{if(!e.alive)return;e.x+=e.dir*spd;if(e.x<10||e.x>480)e.dir*=-1;
-      // tabrakan
-      if(Math.abs(e.x-player.x)<30 && Math.abs(e.y-player.y)<32){
-        if(player.vy>2 && player.y < e.y){ e.alive=false; score+=50; playCoin(); updateHUD(); player.vy=-9; setTimeout(()=>{e.alive=true;e.x=Math.random()*440},4000); }
-        else takeDamage();
-      }
-    });
-    // duri
+    enemies.forEach(e=>{if(!e.alive)return;e.x+=e.dir*spd;if(e.x<10||e.x>480)e.dir*=-1;if(Math.abs(e.x-player.x)<30 && Math.abs(e.y-player.y)<32){ if(player.vy>2 && player.y < e.y){ e.alive=false; score+=50; playCoin(); updateHUD(); player.vy=-9; setTimeout(()=>{e.alive=true;e.x=Math.random()*440},4000); } else takeDamage(); }});
     spikes.forEach(s=>{if(player.x+player.w>s.x && player.x<s.x+s.w && player.y+player.h>groundY-18) takeDamage();});
     coinList.forEach(c=>{if(!c.taken && Math.abs(c.x-player.x)<26 && Math.abs(c.y-player.y)<40){c.taken=true;coins+=1;score+=20;playCoin();updateHUD()}});
   }
@@ -265,8 +226,6 @@ function joyMove(e){let r=joy.getBoundingClientRect();let cx=(e.touches?e.touche
 joy.addEventListener('touchstart',e=>dragging=true);joy.addEventListener('touchmove',e=>{if(dragging)joyMove(e)});joy.addEventListener('touchend',()=>{knob.style.left='31px';knob.style.top='31px';joyX=0});
 joy.addEventListener('mousedown',e=>dragging=true);document.addEventListener('mousemove',e=>{if(dragging)joyMove(e)});document.addEventListener('mouseup',()=>{dragging=false;knob.style.left='31px';knob.style.top='31px';joyX=0});
 updateHUD();renderLB();
-// PWA: daftarkan service worker sederhana agar bisa offline / install
-if('serviceWorker' in navigator){ let code=`self.addEventListener('fetch',e=>{e.respondWith(fetch(e.request).catch(()=>new Response('Offline - Accounting Cutie'))})`; let blob=new Blob([code],{type:'text/javascript'}); navigator.serviceWorker.register(URL.createObjectURL(blob)).catch(()=>{}); }
 </script>
 </body>
 </html>
