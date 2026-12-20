@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Accounting Cutie - Dreamy World Adventure</title>
+<title>Accounting Cutie - Dreamy World Adventure V2 Cantik</title>
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Poppins',sans-serif}
@@ -11,7 +11,7 @@ body{background:#FFF8FB;color:#3D2A5A;overflow:hidden}
 .screen{display:none;height:100dvh;max-width:520px;margin:auto;position:relative;flex-direction:column}
 .screen.active{display:flex}
 button{cursor:pointer;border:none}
-.hud{display:flex;justify-content:space-between;align-items:center;padding:10px;gap:5px;flex-wrap:wrap}
+.hud{display:flex;justify-content:space-between;align-items:center;padding:10px;gap:5px}
 .pill{background:#E0559B;color:#fff;padding:7px 11px;border-radius:999px;font-weight:800;font-size:12px}
 .pill.dark{background:#3D2A5A}.pill.gold{background:#F5C86B;color:#3D2A5A}.pill.white{background:#fff;color:#3D2A5A;border:2px solid #E4DAFF}
 .btn-big{background:linear-gradient(135deg,#E0559B,#FF8FBF);color:#fff;padding:16px;border-radius:999px;font-weight:800;font-size:18px;width:100%;box-shadow:0 6px 0 #B83A7A}
@@ -19,18 +19,64 @@ button{cursor:pointer;border:none}
 #start{background:linear-gradient(180deg,#FFD6EA,#FFF8FB 55%,#E4DAFF);align-items:center;justify-content:center;text-align:center;padding:20px;overflow-y:auto}
 .bunny-main{width:180px;border-radius:24px;box-shadow:0 12px 24px rgba(224,85,155,.3);animation:lompat 1.2s ease-in-out infinite alternate}
 @keyframes lompat{from{transform:translateY(0)}to{transform:translateY(-12px)}}
-.moving-friends{width:100%;margin:12px 0}
-.moving-friends img{width:100%;border-radius:18px;animation:jalan 2.5s ease-in-out infinite alternate}
-@keyframes jalan{from{transform:translateY(0) rotate(-1deg)}to{transform:translateY(-10px) rotate(1deg)}}
-#townScreen{background:#CFEBFF}
-#gameCanvas{width:100%;flex:1;display:block;border-top:4px solid #fff;border-bottom:4px solid #fff;background-image:url('bg.jpg');background-size:cover;background-position:center}
+.moving-friends{width:100%;margin:12px 0}.moving-friends img{width:100%;border-radius:18px;animation:jalan 2.5s ease-in-out infinite alternate}
+@keyframes jalan{from{transform:translateY(0)}to{transform:translateY(-10px)}}
+/* ===== TOWN BARU - CANTIK, BUKAN CANVAS ===== */
+#townScreen{background:#FFEAF4}
+.town{
+  flex:1; position:relative; overflow:hidden;
+  background-image:url('bg.jpg'); background-size:cover; background-position:center bottom;
+  border-top:4px solid #fff; border-bottom:4px solid #fff;
+}
+.town-ground{
+  position:absolute; left:0; right:0; bottom:0; height:58px;
+  background:linear-gradient(180deg,#FFD8C2,#FFB8A0);
+  border-top:6px solid #fff;
+}
+.town-building{
+  position:absolute; bottom:58px; width:118px; text-align:center;
+  background:rgba(255,255,255,.95); border-radius:18px; padding:10px 6px;
+  box-shadow:0 8px 20px rgba(0,0,0,.15); border:2px solid #FFD6EA; cursor:pointer;
+}
+.town-building b{font-family:'Lilita One',cursive;font-size:13px; display:block; line-height:1.1}
+.town-building span{font-size:11px; font-weight:700; color:#E0559B}
+.town-building.done{background:#D5F5E3; border-color:#2ECC71}
+.coin{
+  position:absolute; width:28px; height:28px; background:radial-gradient(circle at 35% 35%, #FFE98A, #F5C86B);
+  border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:16px;
+  box-shadow:0 4px 8px rgba(0,0,0,.2); animation:coinFloat 1.6s ease-in-out infinite alternate;
+}
+@keyframes coinFloat{from{transform:translateY(0) rotateY(0)}to{transform:translateY(-10px) rotateY(180deg)}}
+.enemy{
+  position:absolute; width:52px; height:44px; background:#fff; border-radius:20px;
+  display:flex; align-items:center; justify-content:center; font-size:26px;
+  box-shadow:0 6px 14px rgba(0,0,0,.2); border:2px solid #FFD6EA;
+  animation:enemyBob 1s ease-in-out infinite alternate;
+}
+@keyframes enemyBob{from{transform:translateY(0)}to{transform:translateY(-6px)}}
+.spike{
+  position:absolute; width:44px; height:32px; background:#fff; border-radius:12px;
+  display:flex; align-items:center; justify-content:center; font-size:20px; border:2px solid #FF5252;
+}
+#player{
+  position:absolute; width:64px; height:84px; z-index:10; transition:transform .08s linear;
+  filter:drop-shadow(0 8px 8px rgba(0,0,0,.25));
+}
+#player img{width:100%; height:100%; object-fit:cover; border-radius:18px; border:3px solid #fff; background:#fff}
+#player.walking img{animation:walkBob .3s ease-in-out infinite alternate}
+@keyframes walkBob{from{transform:rotate(-3deg) scaleY(1)}to{transform:rotate(3deg) scaleY(1.04)}}
+#player.jumping img{animation:jumpSpin .5s ease}
+@keyframes jumpSpin{0%{transform:rotate(0)}50%{transform:rotate(-8deg) scale(1.05)}100%{transform:rotate(0)}}
+#playerShadow{
+  position:absolute; width:50px; height:12px; background:rgba(0,0,0,.25); border-radius:50%; z-index:5;
+}
 .controls{display:flex;justify-content:space-between;align-items:flex-end;padding:10px 12px 14px;gap:10px;background:#fff}
 .joy{width:110px;height:110px;background:#E4DAFF;border-radius:50%;position:relative;flex-shrink:0}
 .joy-knob{width:48px;height:48px;background:#E0559B;border-radius:50%;position:absolute;left:31px;top:31px;display:flex;align-items:center;justify-content:center;font-size:20px;box-shadow:0 4px 0 #B83A7A}
 .btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .cbtn{background:#E0559B;color:#fff;padding:12px 10px;border-radius:16px;font-weight:800;font-size:12px;box-shadow:0 4px 0 #B83A7A}
 .cbtn.blue{background:#6BB8F5;box-shadow:0 4px 0 #3A8BD6}.cbtn.gold{background:#F5C86B;color:#3D2A5A;box-shadow:0 4px 0 #D9A83A}
-.dialog{position:absolute;left:12px;right:12px;bottom:155px;background:#fff;border-radius:18px;padding:14px;box-shadow:0 10px 30px rgba(0,0,0,.15);display:none;z-index:10}.dialog.show{display:block}
+.dialog{position:absolute;left:12px;right:12px;bottom:155px;background:#fff;border-radius:18px;padding:14px;box-shadow:0 10px 30px rgba(0,0,0,.15);display:none;z-index:20}.dialog.show{display:block}
 #quizScreen{background:#FFF8FB;overflow-y:auto;padding-bottom:20px}
 .quiz-card{background:#fff;margin:12px;border-radius:22px;padding:18px;box-shadow:0 8px 24px rgba(224,85,155,.12)}
 .opt{background:#FFF8FB;border:2px solid #E4DAFF;padding:14px;border-radius:16px;margin:10px 12px;cursor:pointer;font-weight:700}
@@ -49,7 +95,6 @@ input{width:100%;padding:12px;border-radius:12px;border:2px solid #E4DAFF;margin
 <div id="start" class="screen active">
   <div style="background:#fff;padding:6px 14px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:2px;color:#E0559B">✦ GAME EDUKASI AKUNTANSI ✦</div>
   <img class="bunny-main" src="bunny.png" onerror="this.style.display='none'">
-  <div style="font-size:60px;margin-top:-10px">🐰</div>
   <h1 style="font-family:'Lilita One',cursive;font-size:48px;line-height:.85">ACCOUNTING<br><span style="color:#E0559B;font-size:58px">CUTIE</span></h1>
   <h2 style="font-family:'Lilita One',cursive;color:#E0559B;font-size:22px;margin:6px 0">Dreamy World Adventure</h2>
   <p style="font-size:13px">Petualangan di Dreamy Accounting Town sambil belajar akuntansi!</p>
@@ -57,7 +102,7 @@ input{width:100%;padding:12px;border-radius:12px;border:2px solid #E4DAFF;margin
   <p style="font-size:12px;font-weight:700">Kiki • Coco • Bubu • Momo • Strawi</p>
   <button class="btn-big" onclick="startGame()" style="margin-top:12px">▶ Tekan PLAY</button>
   <button class="btn-light" onclick="showScreen('leaderboardScreen')">🏆 Leaderboard</button>
-  <p class="small" style="margin-top:10px">Joystick gerak • JUMP lompat • E / INTERACT masuk gedung • WASD di keyboard</p>
+  <p class="small" style="margin-top:10px">Joystick gerak • JUMP lompat • INTERACT masuk gedung</p>
 </div>
 
 <div id="townScreen" class="screen">
@@ -68,7 +113,17 @@ input{width:100%;padding:12px;border-radius:12px;border:2px solid #E4DAFF;margin
     <span class="pill white">⭐ <span id="hudScore">0</span></span>
     <button class="pill white" onclick="toggleSound(event)">🔊</button>
   </div>
-  <canvas id="gameCanvas" width="520" height="360"></canvas>
+  <div class="town" id="town">
+    <div class="town-ground"></div>
+    <div class="town-building" id="b0" style="left:12px" onclick="enterBuilding(0)"><div style="font-size:28px">☕</div><b>Bookkeeping<br>Cafe</b><span id="s0">➡️ MASUK</span></div>
+    <div class="town-building" id="b1" style="left:38%" onclick="enterBuilding(1)"><div style="font-size:28px">🛍️</div><b>Tax & Trade<br>Shop</b><span id="s1">➡️ MASUK</span></div>
+    <div class="town-building" id="b2" style="right:12px" onclick="enterBuilding(2)"><div style="font-size:28px">🏦</div><b>Pastel<br>Bank</b><span id="s2">➡️ MASUK</span></div>
+    <div id="coinsWrap"></div>
+    <div id="enemiesWrap"></div>
+    <div id="spikesWrap"></div>
+    <div id="playerShadow"></div>
+    <div id="player"><img src="bunny.png" onerror="this.parentElement.innerHTML='🐰'"></div>
+  </div>
   <div class="progress" style="margin:8px 12px"><div id="townProg" style="width:0%"></div></div>
   <p style="text-align:center;font-size:12px;font-weight:700" id="townStatus">Dekati gedung & tekan INTERACT</p>
   <div class="controls">
@@ -124,107 +179,108 @@ input{width:100%;padding:12px;border-radius:12px;border:2px solid #E4DAFF;margin
 </div></div>
 
 <script>
-let bunnyImg = new Image(); bunnyImg.src='bunny.png'; let bunnyLoaded=false; bunnyImg.onload=()=>{bunnyLoaded=true};
 let audioCtx=null, soundOn=true, musicTimer=null, musicNote=0;
 function initAudio(){ if(!audioCtx) audioCtx=new (window.AudioContext||window.webkitAudioContext)(); if(audioCtx.state==='suspended') audioCtx.resume(); }
 function beep(f,d,t='sine',v=0.12,w=0){ if(!soundOn||!audioCtx) return; let o=audioCtx.createOscillator(), g=audioCtx.createGain(); o.type=t; o.frequency.value=f; g.gain.value=v; o.connect(g); g.connect(audioCtx.destination); let time=audioCtx.currentTime+w; o.start(time); o.stop(time+d); }
 function playCoin(){beep(880,0.08,'sine',0.18); beep(1320,0.12,'sine',0.18,0.08);}
 function playJump(){beep(400,0.12,'sine',0.12); beep(600,0.12,'sine',0.1,0.05);}
 function playCorrect(){[523,659,784,1046].forEach((f,i)=>beep(f,0.15,'triangle',0.16,i*0.09));}
-function playWrong(){beep(200,0.25,'sawtooth',0.1); beep(150,0.3,'sawtooth',0.1,0.1);}
+function playWrong(){beep(200,0.25,'sawtooth',0.1);}
 function playHit(){beep(180,0.2,'square',0.12);}
 function playWin(){[523,659,784,1046,1318].forEach((f,i)=>beep(f,0.3,'triangle',0.18,i*0.15));}
-function startMusic(){ if(musicTimer) return; let m=[523,587,659,784,659,587,523,659,784,880,784,659]; musicTimer=setInterval(()=>{ if(!soundOn||paused) return; beep(m[musicNote%m.length],0.35,'sine',0.05); musicNote++; },420); }
+function startMusic(){ if(musicTimer) return; let m=[523,587,659,784,659,587,523,659,784,880]; musicTimer=setInterval(()=>{ if(!soundOn||paused) return; beep(m[musicNote%m.length],0.35,'sine',0.05); musicNote++; },420); }
 function toggleSound(e){ if(e) e.stopPropagation(); soundOn=!soundOn; if(soundOn){initAudio(); playCoin();} }
 
-let lives=3, coins=0, score=0, correct=0, totalTime=252, elapsed=0, paused=false, level=1;
+let lives=3, coins=0, score=0, correct=0, totalTime=252, elapsed=0, paused=false;
 let finished=[false,false,false], invincibleUntil=0;
-let curBuilding=0, curQ=0, player={x:40,y:280,w:36,h:52,vx:0,vy:0,onGround:false,facing:1};
-let keys={}, joyX=0;
+let curBuilding=0, curQ=0;
+let px=30, py=0, vy=0, onGround=true, facing=1, joyX=0, keys={};
+let coinData=[], enemyData=[], spikeData=[];
 const BUILDINGS=[
-{ name:"☕ BOOKKEEPING CAFE", emoji:"☕", color:"#FFD6EA", x:30, w:130, qs:[
+{ name:"☕ BOOKKEEPING CAFE", emoji:"☕", qs:[
 {q:"Apa pengertian Bookkeeping?", opts:["Seni mencatat transaksi keuangan secara sistematis","Cara menghitung pajak saja","Cara membuat logo toko","Cara menabung di bank"], ans:0, exp:"Bookkeeping = pencatatan transaksi harian yang rapi."},
 {q:"Persamaan dasar akuntansi yang benar?", opts:["Aset = Liabilitas + Ekuitas","Aset = Liabilitas - Ekuitas","Aset + Ekuitas = Liabilitas","Liabilitas = Aset + Ekuitas"], ans:0, exp:"Ingat! ASET = LIABILITAS + EKUITAS."}
 ]},
-{ name:"🛍️ TAX & TRADE SHOP", emoji:"🛍️", color:"#E4DAFF", x:195, w:130, qs:[
+{ name:"🛍️ TAX & TRADE SHOP", emoji:"🛍️", qs:[
 {q:"Beli peralatan tunai Rp 2.000.000. Jurnalnya?", opts:["Debit Peralatan, Kredit Kas Rp 2.000.000","Debit Kas, Kredit Peralatan","Debit Beban, Kredit Kas","Debit Modal, Kredit Kas"], ans:0, exp:"Peralatan (+) Debit, Kas (-) Kredit."},
 {q:"Debit dan Kredit artinya?", opts:["Kiri dan Kanan","Untung dan Rugi","Masuk dan Keluar","Naik dan Turun"], ans:0, exp:"Debit = KIRI, Kredit = KANAN."}
 ]},
-{ name:"🏦 PASTEL BANK", emoji:"🏦", color:"#CFEBFF", x:360, w:130, qs:[
+{ name:"🏦 PASTEL BANK", emoji:"🏦", qs:[
 {q:"Neraca Saldo berfungsi untuk?", opts:["Memastikan total Debit = total Kredit","Menghitung pajak","Membuat logo","Menghitung koin"], ans:0, exp:"Kalau Debit tidak sama Kredit, ada kesalahan catat!"},
 {q:"Laporan Laba Rugi menunjukkan?", opts:["Pendapatan - Beban = Laba / Rugi","Aset perusahaan","Jumlah kas di bank","Utang perusahaan"], ans:0, exp:"Laba Rugi = Pendapatan - Beban."}
 ]}
 ];
 const CHARACTERS=[
-{name:"Kiki 🧮", text:"Hai! Aku Kiki. Lompatin duri & awan jahat! Injak awan dari atas untuk kalahin dia!"},
+{name:"Kiki 🧮", text:"Hai! Aku Kiki. Jalan pakai joystick, lompatin duri & awan jahat!"},
 {name:"Coco 🪙", text:"Kumpulin koin! Setiap koin +20 poin. Jawaban benar +400 poin!"},
-{name:"Bubu 📖", text:"Jangan takut salah, belajar itu proses. Baca penjelasannya ya!"},
-{name:"Momo 💰", text:"Aku jaga dompetmu. Selesaikan 3 gedung sebelum timer habis!"},
-{name:"Strawi 🍓", text:"Level makin sulit! Awan jahat makin cepat di Level 2 & 3. Semangat!"}
+{name:"Bubu 📖", text:"Jangan takut salah, belajar itu proses."},
+{name:"Momo 💰", text:"Selesaikan 3 gedung sebelum timer habis!"},
+{name:"Strawi 🍓", text:"Semangat! Injak awan jahat dari atas untuk kalahin dia!"}
 ];
 let charIdx=0;
 function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');if(id==='leaderboardScreen') renderLB();}
-function startGame(){initAudio();startMusic();showScreen('townScreen');showDialog();startTimer();}
+function startGame(){initAudio();startMusic();showScreen('townScreen');showDialog();startTimer();buildTown();}
 function showDialog(){let c=CHARACTERS[charIdx%CHARACTERS.length];document.getElementById('dialogName').innerText=c.name;document.getElementById('dialogText').innerText=c.text;document.getElementById('dialog').classList.add('show');charIdx++}
 function closeDialog(){document.getElementById('dialog').classList.remove('show')}
 function togglePause(){paused=!paused;alert(paused?"⏸️ PAUSE":"▶ Lanjut!")}
 function openBuildingList(){BUILDINGS.forEach((b,i)=>document.getElementById('m'+i).innerText=finished[i]?"✅ Selesai":"- Belum");document.getElementById('selectModal').classList.add('show')}
 function enterBuilding(i){document.getElementById('selectModal').classList.remove('show');if(finished[i]){alert('Gedung ini sudah selesai!');return}curBuilding=i;curQ=0;renderQuiz();showScreen('quizScreen')}
-function doJump(){initAudio();if(player.onGround){player.vy=-12.5;player.onGround=false;playJump();}}
-function doInteract(){for(let i=0;i<3;i++){let b=BUILDINGS[i];if(player.x+player.w>b.x && player.x<b.x+b.w){enterBuilding(i);return}}showDialog();}
-function startTimer(){setInterval(()=>{if(paused||document.getElementById('winScreen').classList.contains('active'))return;if(totalTime<=0){alert('Waktu habis! Coba lagi ya');location.reload();return}totalTime--;elapsed++;let m=String(Math.floor(totalTime/60)).padStart(2,'0'),s=String(totalTime%60).padStart(2,'0');document.getElementById('hudTime').innerText=m+':'+s;updateHUD()},1000)}
+function doJump(){initAudio();if(onGround){vy=-14;onGround=false;document.getElementById('player').classList.add('jumping');playJump();setTimeout(()=>document.getElementById('player').classList.remove('jumping'),500);}}
+function doInteract(){
+  let town=document.getElementById('town').getBoundingClientRect();
+  let zones=[[0,130],[150,280],[310,440]];
+  for(let i=0;i<3;i++){ if(px+64>zones[i][0] && px<zones[i][1]){enterBuilding(i);return} }
+  showDialog();
+}
+function startTimer(){setInterval(()=>{if(paused||document.getElementById('winScreen').classList.contains('active'))return;if(totalTime<=0){alert('Waktu habis!');location.reload();return}totalTime--;elapsed++;let m=String(Math.floor(totalTime/60)).padStart(2,'0'),s=String(totalTime%60).padStart(2,'0');document.getElementById('hudTime').innerText=m+':'+s;updateHUD()},1000)}
 function renderQuiz(){let b=BUILDINGS[curBuilding],q=b.qs[curQ];document.getElementById('quizBuilding').innerText=b.name;document.getElementById('quizEmoji').innerText=b.emoji;document.getElementById('quizNum').innerText=`Soal ${curQ+1}/${b.qs.length}`;document.getElementById('quizProg').style.width=((curQ+1)/b.qs.length*100)+'%';document.getElementById('quizQ').innerText=q.q;document.getElementById('quizHint').innerText="💡 Pilih jawabanmu!";document.getElementById('quizOpts').innerHTML=q.opts.map((o,i)=>`<div class="opt" onclick="answerQuiz(${i},this)">${String.fromCharCode(65+i)}. ${o}</div>`).join('');}
-function answerQuiz(i,el){let q=BUILDINGS[curBuilding].qs[curQ];document.querySelectorAll('.opt').forEach(o=>o.style.pointerEvents='none');if(i===q.ans){el.classList.add('correct');correct++;score+=400;coins+=5;playCorrect();document.getElementById('quizHint').innerText="✅ BENAR! +400 poin +5 koin\n"+q.exp;}else{el.classList.add('wrong');lives--;score=Math.max(0,score-50);playWrong();document.getElementById('quizHint').innerText="❌ Salah... -1 nyawa\nJawaban: "+q.opts[q.ans]+"\n"+q.exp;if(lives<=0){setTimeout(()=>{alert('Nyawa habis!');location.reload()},800);return}}updateHUD();setTimeout(()=>{curQ++;if(curQ>=BUILDINGS[curBuilding].qs.length){finished[curBuilding]=true;coins+=10;score+=100;playCoin();updateHUD();alert('Gedung selesai! +10 koin bonus!');if(finished.every(Boolean)) finishGame();else showScreen('townScreen');}else renderQuiz()},1400);}
+function answerQuiz(i,el){let q=BUILDINGS[curBuilding].qs[curQ];document.querySelectorAll('.opt').forEach(o=>o.style.pointerEvents='none');if(i===q.ans){el.classList.add('correct');correct++;score+=400;coins+=5;playCorrect();document.getElementById('quizHint').innerText="✅ BENAR! +400 poin +5 koin\n"+q.exp;}else{el.classList.add('wrong');lives--;score=Math.max(0,score-50);playWrong();document.getElementById('quizHint').innerText="❌ Salah... -1 nyawa\nJawaban: "+q.opts[q.ans]+"\n"+q.exp;if(lives<=0){setTimeout(()=>{alert('Nyawa habis!');location.reload()},800);return}}updateHUD();setTimeout(()=>{curQ++;if(curQ>=BUILDINGS[curBuilding].qs.length){finished[curBuilding]=true;coins+=10;score+=100;playCoin();updateHUD();document.getElementById('b'+curBuilding).classList.add('done');document.getElementById('s'+curBuilding).innerText='✅ SELESAI';if(finished.every(Boolean)) finishGame();else showScreen('townScreen');}else renderQuiz()},1400);}
 function finishGame(){playWin();let m=String(Math.floor(elapsed/60)).padStart(2,'0'),s=String(elapsed%60).padStart(2,'0');document.getElementById('winScore').innerText=score;document.getElementById('winCorrect').innerText=correct;document.getElementById('winCoins').innerText=coins;document.getElementById('winLives').innerText=lives;document.getElementById('winTime').innerText=m+':'+s;showScreen('winScreen');}
 function updateHUD(){document.getElementById('hudLives').innerText=lives;document.getElementById('hudCoins').innerText=coins;document.getElementById('hudScore').innerText=score;document.getElementById('townProg').style.width=(finished.filter(Boolean).length/3*100)+'%';document.getElementById('townStatus').innerText=`Koin: ${coins} • Gedung: ${finished.filter(Boolean).length}/3 • Hindari duri & awan jahat!`;}
 function getLB(){try{return JSON.parse(localStorage.getItem('cutie_lb')||'[]')}catch(e){return[]}}
 function saveScore(){let name=document.getElementById('playerName').value||'Player';let lb=getLB();lb.push({name,score,coins,correct});lb.sort((a,b)=>b.score-a.score);lb=lb.slice(0,10);localStorage.setItem('cutie_lb',JSON.stringify(lb));alert('Tersimpan!');renderLB();showScreen('leaderboardScreen')}
 function renderLB(){let lb=getLB();if(lb.length===0) lb=[{name:"Strawi",score:2450,coins:38,correct:5},{name:"Kiki",score:2100,coins:32,correct:5}];document.getElementById('lbBody').innerHTML=lb.map((r,i)=>`<tr><td>${i+1} ${i===0?'🥇':i===1?'🥈':i===2?'🥉':''}</td><td>${r.name}</td><td><b>${r.score}</b></td><td>🪙 ${r.coins}</td><td>${r.correct}/6</td></tr>`).join('')}
-const cv=document.getElementById('gameCanvas'), ctx=cv.getContext('2d');
-let coinList=[];for(let i=0;i<12;i++) coinList.push({x:20+i*42,y:120+Math.sin(i)*30,taken:false});
-let spikes=[{x:150,y:295,w:28,h:20},{x:330,y:295,w:28,h:20}];
-let enemies=[{x:120,y:275,w:36,h:30,dir:1,alive:true},{x:400,y:275,w:36,h:30,dir:-1,alive:true}];
-let groundY=315;
-function draw(){
-  ctx.clearRect(0,0,cv.width,cv.height);
-  BUILDINGS.forEach((b,i)=>{ctx.fillStyle="rgba(255,255,255,0.85)";ctx.fillRect(b.x,200,b.w,115);ctx.fillStyle=b.color;ctx.fillRect(b.x,200,b.w,18);ctx.fillStyle='#3D2A5A';ctx.font='bold 11px Poppins';ctx.fillText(b.name,b.x+6,213);ctx.font='30px serif';ctx.fillText(b.emoji,b.x+b.w/2-15,260);ctx.font='11px Poppins';ctx.fillText(finished[i]?'✅ SELESAI':'➡️ INTERACT',b.x+22,300);});
-  ctx.fillStyle='rgba(255,216,194,0.9)';ctx.fillRect(0,groundY,520,45);
-  spikes.forEach(s=>{ctx.font='20px serif';ctx.fillText('⚠️',s.x,s.y+18)});
-  enemies.forEach(e=>{if(e.alive){ctx.font='26px serif';ctx.fillText('☁️😈',e.x,e.y+26)}});
-  coinList.forEach(c=>{if(!c.taken){ctx.font='20px serif';ctx.fillText('🪙',c.x,c.y+Math.sin(Date.now()/300+c.x)*4)}});
-  let blink = Date.now()<invincibleUntil && Math.floor(Date.now()/120)%2===0;
-  if(!blink){
-    if(bunnyLoaded){
-      ctx.save();
-      if(player.facing===-1){ ctx.translate(player.x+36,0); ctx.scale(-1,1); ctx.drawImage(bunnyImg,0,player.y-4,36,52); }
-      else { ctx.drawImage(bunnyImg,player.x,player.y-4,36,52); }
-      ctx.restore();
-    } else { ctx.font='36px serif'; ctx.fillText('🐰',player.x,player.y+38); }
-  }
-  requestAnimationFrame(draw);
+
+// ===== TOWN BARU - GERAK HALUS =====
+function buildTown(){
+  let cw=document.getElementById('coinsWrap'); cw.innerHTML='';
+  coinData=[];
+  for(let i=0;i<8;i++){ let x=30+i*55; let y=90+Math.sin(i)*20; coinData.push({x,y,taken:false}); let d=document.createElement('div'); d.className='coin'; d.innerHTML='🪙'; d.style.left=x+'px'; d.style.top=y+'px'; d.id='coin'+i; cw.appendChild(d); }
+  let ew=document.getElementById('enemiesWrap'); ew.innerHTML=''; enemyData=[];
+  [{x:140,dir:1},{x:360,dir:-1}].forEach((e,i)=>{ enemyData.push({...e,alive:true}); let d=document.createElement('div'); d.className='enemy'; d.innerHTML='☁️😈'; d.id='enemy'+i; ew.appendChild(d); });
+  let sw=document.getElementById('spikesWrap'); sw.innerHTML=''; spikeData=[{x:210},{x:300}];
+  spikeData.forEach(s=>{ let d=document.createElement('div'); d.className='spike'; d.innerHTML='⚠️'; d.style.left=s.x+'px'; d.style.bottom='58px'; sw.appendChild(d); });
 }
-function takeDamage(){ if(Date.now()<invincibleUntil) return; lives--; playHit(); invincibleUntil=Date.now()+1200; updateHUD(); if(lives<=0){alert('Nyawa habis!');location.reload();return} player.x=40; player.y=280; player.vy=0; }
-function loop(){
-  if(!paused){
-    let move=0;if(keys['a']||keys['arrowleft'])move=-1;if(keys['d']||keys['arrowright'])move=1;move+=joyX;
-    player.vx=move*3.4;player.x+=player.vx;if(player.vx>0)player.facing=1;if(player.vx<0)player.facing=-1;
-    player.x=Math.max(0,Math.min(520-player.w,player.x));
-    player.vy+=0.6;player.y+=player.vy;if(player.y>=groundY-player.h){player.y=groundY-player.h;player.vy=0;player.onGround=true}
-    level = score>=1200?3:score>=500?2:1;
-    let spd = level===1?1.2:level===2?1.8:2.5;
-    enemies.forEach(e=>{if(!e.alive)return;e.x+=e.dir*spd;if(e.x<10||e.x>480)e.dir*=-1;if(Math.abs(e.x-player.x)<30 && Math.abs(e.y-player.y)<32){ if(player.vy>2 && player.y < e.y){ e.alive=false; score+=50; playCoin(); updateHUD(); player.vy=-9; setTimeout(()=>{e.alive=true;e.x=Math.random()*440},4000); } else takeDamage(); }});
-    spikes.forEach(s=>{if(player.x+player.w>s.x && player.x<s.x+s.w && player.y+player.h>groundY-18) takeDamage();});
-    coinList.forEach(c=>{if(!c.taken && Math.abs(c.x-player.x)<26 && Math.abs(c.y-player.y)<40){c.taken=true;coins+=1;score+=20;playCoin();updateHUD()}});
+function takeDamage(){ if(Date.now()<invincibleUntil) return; lives--; playHit(); invincibleUntil=Date.now()+1200; updateHUD(); if(lives<=0){alert('Nyawa habis!');location.reload();return} px=30; py=0; vy=0; }
+function gameLoop(){
+  if(!paused && document.getElementById('townScreen').classList.contains('active')){
+    let move=0; if(keys['a']||keys['arrowleft']) move=-1; if(keys['d']||keys['arrowright']) move=1; move+=joyX;
+    let townW=document.getElementById('town').offsetWidth;
+    px+=move*3.8; px=Math.max(4,Math.min(townW-68,px));
+    if(move>0) facing=1; if(move<0) facing=-1;
+    let pEl=document.getElementById('player');
+    if(Math.abs(move)>0.2) pEl.classList.add('walking'); else pEl.classList.remove('walking');
+    vy+=0.8; py+=vy; if(py>=0){ py=0; vy=0; onGround=true; } else onGround=false;
+    pEl.style.left=px+'px';
+    pEl.style.bottom=(58+py)+'px';
+    pEl.style.transform=`scaleX(${facing})`;
+    let sh=document.getElementById('playerShadow'); sh.style.left=(px+7)+'px'; sh.style.bottom='56px'; sh.style.transform=`scale(${1 - Math.abs(py)/300})`; sh.style.opacity=0.3 - Math.abs(py)/500;
+    // koin
+    coinData.forEach((c,i)=>{ if(!c.taken && Math.abs(c.x-px)<28 && Math.abs(c.y - (150-py))<50){ c.taken=true; coins++; score+=20; playCoin(); updateHUD(); let el=document.getElementById('coin'+i); if(el) el.style.display='none'; }});
+    // musuh gerak halus
+    enemyData.forEach((e,i)=>{ if(!e.alive) return; e.x+=e.dir*1.4; if(e.x<10||e.x>townW-60) e.dir*=-1; let el=document.getElementById('enemy'+i); if(el){ el.style.left=e.x+'px'; el.style.bottom=(62+Math.sin(Date.now()/300+i)*4)+'px'; } if(Math.abs(e.x-px)<36 && Math.abs(py)<20){ if(vy>3 && py>10){ e.alive=false; score+=50; playCoin(); updateHUD(); if(el) el.style.display='none'; vy=-10; setTimeout(()=>{e.alive=true; e.x=Math.random()*(townW-80); if(el) el.style.display='flex';},3000); } else takeDamage(); }});
+    // duri
+    spikeData.forEach(s=>{ if(px+60>s.x && px<s.x+40 && py<12) takeDamage(); });
   }
-  requestAnimationFrame(loop);
+  requestAnimationFrame(gameLoop);
 }
-draw();loop();
+gameLoop();
 document.addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;if(e.key===' '){doJump();e.preventDefault()}if(e.key.toLowerCase()==='e')doInteract()});
 document.addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
 let joy=document.getElementById('joy'), knob=document.getElementById('knob'), dragging=false;
-function joyMove(e){let r=joy.getBoundingClientRect();let cx=(e.touches?e.touches[0].clientX:e.clientX)-r.left-55;let cy=(e.touches?e.touches[0].clientY:e.clientY)-r.top-55;let d=Math.sqrt(cx*cx+cy*cy);if(d>28){cx=cx/d*28;cy=cy/d*28}knob.style.left=(31+cx)+'px';knob.style.top=(31+cy)+'px';joyX=cx/28;}
-joy.addEventListener('touchstart',e=>dragging=true);joy.addEventListener('touchmove',e=>{if(dragging)joyMove(e)});joy.addEventListener('touchend',()=>{knob.style.left='31px';knob.style.top='31px';joyX=0});
-joy.addEventListener('mousedown',e=>dragging=true);document.addEventListener('mousemove',e=>{if(dragging)joyMove(e)});document.addEventListener('mouseup',()=>{dragging=false;knob.style.left='31px';knob.style.top='31px';joyX=0});
+function joyMove(e){let r=joy.getBoundingClientRect();let cx=(e.touches?e.touches[0].clientX:e.clientX)-r.left-55;let d=Math.sqrt(cx*cx);if(Math.abs(cx)>28) cx=Math.sign(cx)*28;knob.style.left=(31+cx)+'px';joyX=cx/28;}
+joy.addEventListener('touchstart',e=>dragging=true);joy.addEventListener('touchmove',e=>{if(dragging)joyMove(e)});joy.addEventListener('touchend',()=>{knob.style.left='31px';joyX=0});
+joy.addEventListener('mousedown',e=>dragging=true);document.addEventListener('mousemove',e=>{if(dragging)joyMove(e)});document.addEventListener('mouseup',()=>{dragging=false;knob.style.left='31px';joyX=0});
 updateHUD();renderLB();
 </script>
 </body>
